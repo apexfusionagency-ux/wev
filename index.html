@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApexFusion Digital Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        scroll-behavior: smooth;
+      }
+      
+      .electric-border {
+        --electric-light-color: oklch(from var(--electric-border-color) l c h);
+        --eb-border-width: 2px;
+        position: relative;
+        border-radius: inherit;
+        overflow: visible;
+        isolation: isolate;
+      }
+
+      .eb-svg {
+        position: fixed;
+        left: -10000px;
+        top: -10000px;
+        width: 10px;
+        height: 10px;
+        opacity: 0.001;
+        pointer-events: none;
+      }
+
+      .eb-content {
+        position: relative;
+        border-radius: inherit;
+        z-index: 1;
+      }
+
+      .eb-layers {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .eb-stroke,
+      .eb-glow-1,
+      .eb-glow-2,
+      .eb-overlay-1,
+      .eb-overlay-2,
+      .eb-background-glow {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+
+      .eb-stroke {
+        border: var(--eb-border-width) solid var(--electric-border-color);
+      }
+
+      .eb-glow-1 {
+        border: var(--eb-border-width) solid oklch(from var(--electric-border-color) l c h / 0.6);
+        opacity: 0.5;
+        filter: blur(calc(0.5px + (var(--eb-border-width) * 0.25)));
+      }
+
+      .eb-glow-2 {
+        border: var(--eb-border-width) solid var(--electric-light-color);
+        opacity: 0.5;
+        filter: blur(calc(2px + (var(--eb-border-width) * 0.5)));
+      }
+
+      .eb-background-glow {
+        z-index: -1;
+        transform: scale(1.08);
+        filter: blur(32px);
+        opacity: 0.3;
+        background: linear-gradient(-30deg, var(--electric-light-color), transparent, var(--electric-border-color));
+      }
+      
+      .color-bends-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .counter-container {
+        position: relative;
+        display: inline-block;
+      }
+
+      .counter-counter {
+        display: flex;
+        overflow: hidden;
+        line-height: 1;
+      }
+
+      .counter-digit {
+        position: relative;
+        width: 1ch;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .counter-number {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gradient-container {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+
+      .bottom-gradient, .top-gradient {
+        position: absolute;
+        width: 100%;
+      }
+      
+      .top-gradient {
+        top: 0;
+      }
+
+      .bottom-gradient {
+        bottom: 0;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "three/": "https://aistudiocdn.com/three@^0.169.0/",
+    "three": "https://aistudiocdn.com/three@^0.169.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
